@@ -5,7 +5,7 @@
 <h1 align="center">memex</h1>
 
 <p align="center">
-  <strong>Make Claude smarter about you.</strong>
+  <strong>Memory for Claude Code, Codex and Cursor. It runs on your machine.</strong>
 </p>
 
 <p align="center">
@@ -14,45 +14,28 @@
   <a href="https://nodejs.org"><img src="https://img.shields.io/node/v/@evan-moon/memex?style=flat&color=black" alt="Node version"></a>
 </p>
 
-<p align="center">
-  <code>npm install -g @evan-moon/memex</code>
-</p>
-
-> Make Claude smarter about you.
-
-Local-first second brain that connects to Claude via MCP. Notes are stored as plain Markdown and indexed with a local ML model, fully offline, no API keys, nothing leaves your machine.
+memex lets your AI assistant remember decisions across conversations. Claude saves and searches the notes itself over MCP. You don't read or tidy anything. Notes are plain Markdown files, search runs on a local model, and there is no API key and no account.
 
 ---
 
-## The problem
+## Why
 
-Claude is only as smart as what's in the conversation. Your decisions, your context, your thinking, invisible unless you paste them in every time.
+Claude only knows what is in the current conversation. Ask it tomorrow what you decided today and it starts from zero.
 
-```
-You:    What did we decide about the auth approach last sprint?
-Claude: I don't have context from previous conversations...
-```
-
-## The fix
+With memex connected, Claude looks in your notes first:
 
 ```
 You:    What did we decide about the auth approach last sprint?
 
 Claude: [memex · search_notes · "auth approach decision"]
+        Auth Architecture Decision (Apr 14)
+        Chose JWT + refresh tokens over sessions, because stateless
+        fits the horizontal scaling plan.
 
-        Found 2 notes:
-
-        Auth Architecture Decision  Apr 14  #auth #backend
-        ─────────────────────────────────────────────────────
-        Chose JWT + refresh tokens over sessions. Rationale:
-        stateless design fits horizontal scaling plan.
-
-        Based on your April 14th note: you went with JWT +
-        refresh tokens. Tom also flagged keeping auth decoupled
-        from payment logic, separate bounded contexts.
+        You went with JWT and refresh tokens on April 14.
 ```
 
-Claude searches your notes before answering and saves insights at the end of every conversation, automatically, without being asked.
+When a decision changes, the correction is saved as a new note that points at the old one. Search then marks the old note as superseded, so Claude does not repeat a claim that is no longer true.
 
 ---
 
@@ -60,33 +43,34 @@ Claude searches your notes before answering and saves insights at the end of eve
 
 ```bash
 npm install -g @evan-moon/memex
-```
-
-Connect your apps:
-
-```bash
 memex mcp install
 ```
 
-This registers memex with every MCP client on this machine — Claude, Claude Code, Codex, Cursor — by writing each one's own config file. Restart the clients afterwards.
+Then restart your MCP client. `memex mcp install` registers memex with Claude, Claude Code, Codex and Cursor, whichever are on this machine.
 
-That's it. On first run, the embedding model (~450MB) downloads once to `~/.memex/models/`.
+**Before you start**
 
-### Auto-recall (optional)
+- Node.js 22 or later.
+- macOS or Linux. Tested on both. Windows is not tested yet.
+- The first search downloads an embedding model (about 280 MB) to `~/.memex/models/`. It happens once. Saving a note does not wait for it.
+- Everything stays on your machine. Nothing is sent anywhere.
 
-```bash
-memex recall install
-```
+To check it worked, ask your assistant: "Search my memex for anything."
 
-Turns retrieval from something Claude has to *decide* to do into something that just happens. Every prompt you type is semantically searched against your notes, and the top 3 titles are injected as context before Claude answers — the same way native memory works. Claude then pulls full notes with `get_note` when a title looks relevant.
-
-A background daemon keeps the embedding model warm (`~/.memex/recall.sock`), so a lookup costs ~30ms instead of the ~1.5s a cold CLI search spends loading the model. It idles out after 2 hours.
-
-Cost: ~200MB resident while warm, plus up to 3 note titles of context per prompt. Remove with `memex recall uninstall`.
+If the assistant cannot see memex, run `memex mcp path` and check that the client's config points at that path, then restart the client.
 
 ---
 
-## Features
+## What it does
+
+- **Finds notes by meaning**, not only keywords. Korean and English, offline ([`multilingual-e5-base`](https://huggingface.co/intfloat/multilingual-e5-base)).
+- **Fixes wrong memory.** A correction records what it corrects (`amends`), so search flags the old note and points at the newest one.
+- **Declares how long a note stays true.** Every note is `past`, `state` or `rule`, chosen when it is written. Rule notes are loaded into Claude's instructions at start.
+- **Works with Obsidian.** Notes are `.md` files, stored in a SQLite database with [`sqlite-vec`](https://github.com/asg017/sqlite-vec) at `~/.memex/memex.db`.
+- **Has a small CLI** for checking what Claude saved: `memex search`, `memex list`, `memex show`.
+
+<details>
+<summary>All features</summary>
 
 - **Semantic search**, finds notes by meaning, not just keywords. Multilingual (Korean + English), runs fully offline via [`multilingual-e5-base`](https://huggingface.co/intfloat/multilingual-e5-base)
 - **Hybrid retrieval**, vector search + BM25 full-text + tag matching, fused via Reciprocal Rank Fusion
@@ -106,6 +90,22 @@ Cost: ~200MB resident while warm, plus up to 3 note titles of context per prompt
 - **CLI**, add, search, tag, browse, and index notes from the terminal
 - **Obsidian-compatible**, notes saved as `.md` files; works alongside existing vaults
 - **Local DB**, SQLite + [`sqlite-vec`](https://github.com/asg017/sqlite-vec) at `~/.memex/memex.db`
+
+</details>
+
+---
+
+## Auto-recall (optional)
+
+```bash
+memex recall install
+```
+
+Turns retrieval from something Claude has to *decide* to do into something that just happens. Every prompt you type is semantically searched against your notes, and the top 3 titles are injected as context before Claude answers, the same way native memory works. Claude then pulls full notes with `get_note` when a title looks relevant.
+
+A background daemon keeps the embedding model warm (`~/.memex/recall.sock`), so a lookup costs ~30ms instead of the ~1.5s a cold CLI search spends loading the model. It idles out after 2 hours.
+
+Cost: ~200MB resident while warm, plus up to 3 note titles of context per prompt. Remove with `memex recall uninstall`.
 
 ---
 
