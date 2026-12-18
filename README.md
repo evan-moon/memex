@@ -12,6 +12,7 @@
   <a href="https://www.npmjs.com/package/@evan-moon/memex"><img src="https://img.shields.io/npm/v/@evan-moon/memex?style=flat&color=black&label=npm" alt="npm version"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/github/license/evan-moon/memex?style=flat&color=black" alt="License"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/node/v/@evan-moon/memex?style=flat&color=black" alt="Node version"></a>
+  <a href="https://glama.ai/mcp/servers/evan-moon/memex"><img src="https://glama.ai/mcp/servers/evan-moon/memex/badges/score.svg" alt="memex MCP server"></a>
 </p>
 
 memex lets your AI assistant remember decisions across conversations. Claude saves and searches the notes itself over MCP. You don't read or tidy anything. Notes are plain Markdown files, search runs on a local model, and there is no API key and no account.
@@ -311,7 +312,7 @@ flowchart TB
     M <-.-> S
 ```
 
-- **firma** · money, portfolio, net worth, cash flow
+- **firma** · money, portfolio, net worth, cash flow. A hosted successor to firma is [Opula](https://opula.io/?utm_source=memex&utm_medium=readme&utm_campaign=ecosystem).
 - **[memex](https://github.com/evan-moon/memex)** · memory, notes and the context behind them, across sessions
 - **[skope](https://github.com/evan-moon/skope)** · news, a personalized lens on the world
 
