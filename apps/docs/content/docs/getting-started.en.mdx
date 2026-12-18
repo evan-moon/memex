@@ -17,7 +17,7 @@ memex mcp install
 
 It finds every MCP client on this machine — Claude, Claude Code, Codex, Cursor — and writes each one's own config file, leaving the servers already in it alone. If a client still runs an older copy of memex, it gets repointed. Restart a client after connecting it.
 
-That's it. On first run, the embedding model (~280 MB) downloads once to `~/.memex/models/`. All subsequent runs are fully offline.
+That's it. The first search or save downloads the embedding model (~280 MB) once to `~/.memex/models/`. All subsequent runs are fully offline.
 
 ## What gets created
 

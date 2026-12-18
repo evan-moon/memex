@@ -13,4 +13,4 @@ memex gives Claude Code, Codex and Cursor a memory that lasts across conversatio
 
 ## Optional
 - [Herald](https://ai-herald.vercel.app): Voice assistant that consumes memex over MCP
-- [firma](https://github.com/evan-moon/firma): Companion MCP server for personal finance
+- firma: Companion MCP server for personal finance

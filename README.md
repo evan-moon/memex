@@ -52,7 +52,7 @@ Then restart your MCP client. `memex mcp install` registers memex with Claude, C
 
 - Node.js 22 or later.
 - macOS or Linux. Tested on both. Windows is not tested yet.
-- The first search downloads an embedding model (about 280 MB) to `~/.memex/models/`. It happens once. Saving a note does not wait for it.
+- The first search or save downloads an embedding model (about 280 MB) to `~/.memex/models/`. It happens once and takes a while, so the first answer can be slow.
 - Everything stays on your machine. Nothing is sent anywhere.
 
 To check it worked, ask your assistant: "Search my memex for anything."
@@ -66,7 +66,7 @@ If the assistant cannot see memex, run `memex mcp path` and check that the clien
 - **Finds notes by meaning**, not only keywords. Korean and English, offline ([`multilingual-e5-base`](https://huggingface.co/intfloat/multilingual-e5-base)).
 - **Fixes wrong memory.** A correction records what it corrects (`amends`), so search flags the old note and points at the newest one.
 - **Declares how long a note stays true.** Every note is `past`, `state` or `rule`, chosen when it is written. Rule notes are loaded into Claude's instructions at start.
-- **Works with Obsidian.** Notes are `.md` files, stored in a SQLite database with [`sqlite-vec`](https://github.com/asg017/sqlite-vec) at `~/.memex/memex.db`.
+- **Works with Obsidian.** Notes are `.md` files in your vault. The index is a SQLite database with [`sqlite-vec`](https://github.com/asg017/sqlite-vec) at `~/.memex/memex.db`.
 - **Has a small CLI** for checking what Claude saved: `memex search`, `memex list`, `memex show`.
 
 <details>
@@ -311,7 +311,7 @@ flowchart TB
     M <-.-> S
 ```
 
-- **[firma](https://github.com/evan-moon/firma)** · money, portfolio, net worth, cash flow
+- **firma** · money, portfolio, net worth, cash flow
 - **[memex](https://github.com/evan-moon/memex)** · memory, notes and the context behind them, across sessions
 - **[skope](https://github.com/evan-moon/skope)** · news, a personalized lens on the world
 
