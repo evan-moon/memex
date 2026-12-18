@@ -2,7 +2,7 @@
 
 > Local-first second brain for Claude. Notes stored as plain Markdown, indexed with a local multilingual embedding model, exposed to Claude over MCP. Fully offline, no API keys.
 
-memex makes Claude smarter about you. It searches your notes before answering and saves insights at the end of every conversation — automatically. Hybrid retrieval (vector + BM25 + tag) over an `~/.memex/memex.db` SQLite database with `sqlite-vec`. Multilingual (Korean + English) via `multilingual-e5-base`. Obsidian-compatible: notes live as `.md` files in a vault you can also open in Obsidian.
+memex gives Claude Code, Codex and Cursor a memory that lasts across conversations. The assistant saves and searches notes itself over MCP, and nobody has to read or tidy them. Notes are plain Markdown, indexed with a local multilingual embedding model, with no API keys. Requires Node.js 22 or later on macOS or Linux; Windows is not tested yet. Retrieval is hybrid (vector + BM25 + tag) over an `~/.memex/memex.db` SQLite database with `sqlite-vec`, using `multilingual-e5-base` for Korean and English. Notes live as `.md` files in a vault you can also open in Obsidian.
 
 ## Documentation
 - [README](https://github.com/evan-moon/memex/blob/main/README.md): Install, features, CLI reference, MCP setup
