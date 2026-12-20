@@ -55,8 +55,8 @@ describe('extractCard', () => {
   });
 
   it('strips list markers, wiki links and emphasis', () => {
-    const line = card('- **[[Opula 대시보드]]** 재설계는 여기서 갈렸다고 적어둔다.');
-    expect(line.line).toBe('Opula 대시보드 재설계는 여기서 갈렸다고 적어둔다.');
+    const line = card('- **[[Acme 대시보드]]** 재설계는 여기서 갈렸다고 적어둔다.');
+    expect(line.line).toBe('Acme 대시보드 재설계는 여기서 갈렸다고 적어둔다.');
   });
 
   it('cuts a long line to 160 characters', () => {

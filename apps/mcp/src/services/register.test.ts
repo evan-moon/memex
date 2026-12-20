@@ -72,20 +72,20 @@ describe('registerHint', () => {
 
   it('carries the current values of every subject the query named', () => {
     setRegister(client, {
-      subject: 'opula',
+      subject: 'acme',
       predicate: 'trial.duration',
       value: '14 days',
       scope: { kind: 'global' },
       author: 'agent',
     });
 
-    const hint = registerHint(client, ['opula']);
+    const hint = registerHint(client, ['acme']);
 
-    expect(hint).toContain('What is true now about opula');
+    expect(hint).toContain('What is true now about acme');
     expect(hint).toContain('- trial.duration = 14 days');
   });
 
   it('skips a subject that has no values left rather than printing an empty heading', () => {
-    expect(registerHint(client, ['opula'])).toBe('');
+    expect(registerHint(client, ['acme'])).toBe('');
   });
 });

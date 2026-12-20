@@ -78,7 +78,7 @@ UNRELATED      다른 주제다
 
 ```
 후보 63쌍  =  rule 전수 55  +  state 벡터 8
-1순위      #1840 ↔ #1841  (Opula 백로그, 한쪽이 다른 쪽의 "완전판")
+1순위      #1840 ↔ #1841  (Acme 백로그, 한쪽이 다른 쪽의 "완전판")
 ```
 
 정렬이 실제로 작동한다는 증거다. 이 쌍은 대체 관계로 알려져 있었지만 둘 다 `rule`로 살아
@@ -137,8 +137,8 @@ contradiction 1 · same 2 · complement 4 · unrelated 8
 1579 person claude-code  investing/할달 렌즈 프로젝트 시작
 2084 agent  index        projects/agent-team/memory/project_halal_lens.md   ← 중복
 
-1762 person claude-code  projects/opula/opula 블로그 보이스
-2076 agent  index        .../memory/feedback_opula_blog_voice.md            ← 중복
+1762 person claude-code  projects/acme/acme 블로그 보이스
+2076 agent  index        .../memory/feedback_acme_blog_voice.md            ← 중복
 ```
 
 사람이 쓴 노트 ↔ 에이전트가 쓴 자기 사본. 사람끼리 쓴 12쌍에서는 하나도 안 나왔다.

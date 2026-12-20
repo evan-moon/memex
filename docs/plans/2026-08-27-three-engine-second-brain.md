@@ -107,7 +107,7 @@
 존재를 알 때만 성립하고, 그 전제가 규모와 함께 무너진다.
 
 ```
-set_register(subject=opula, predicate=trial.duration, scope=global, value="14 days")
+set_register(subject=acme, predicate=trial.duration, scope=global, value="14 days")
 ```
 
 시스템이 `(subject_id, predicate_id, scope)`로 현재 tip을 찾아 append한다.

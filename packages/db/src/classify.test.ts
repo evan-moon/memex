@@ -67,7 +67,7 @@ describe('classifyNote', () => {
   });
 
   it('marks a tag-only match as weak', () => {
-    expect(classifyNote(note({ tags: ['opula'] }))).toEqual({
+    expect(classifyNote(note({ tags: ['acme'] }))).toEqual({
       type: '제품작업',
       area: '내 제품',
       method: 'tag',

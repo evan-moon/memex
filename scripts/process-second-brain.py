@@ -12,7 +12,7 @@ import shutil
 from pathlib import Path
 from collections import defaultdict
 
-VAULT = Path("/Users/evan/Documents/Second Brain")
+VAULT = Path.home() / "Documents" / "Second Brain"
 UUID_PAT = re.compile(r' [0-9a-f]{32}(?=\.md$|$)', re.IGNORECASE)
 NOTION_LINK_PAT = re.compile(r'\s*\(https://www\.notion\.so/[^\)]+\)', re.IGNORECASE)
 KOREAN_DATE_PAT = re.compile(r'(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일')

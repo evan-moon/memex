@@ -216,7 +216,7 @@ describe('saveNote — filename is what a wiki link resolves against', () => {
   });
 
   it('names the file after the title so [[Title]] resolves', async () => {
-    const title = 'Opula 유료화 전략 확정 (2026-06-25)';
+    const title = 'Acme 유료화 전략 확정 (2026-06-25)';
     const result = await saveNote(client, stubEmbedder, vaultDir, {
       title,
       content: 'body',
@@ -322,7 +322,7 @@ describe('saveNote — document type', () => {
   it('asks a person for no sections at all — a correction is not a form', async () => {
     const result = await save({
       type: '세션기록',
-      content: '아까 그거 opula 아니고 firma였어요',
+      content: '아까 그거 acme 아니고 firma였어요',
       actor: 'user',
     });
     expect(isSaveRejection(result)).toBe(false);

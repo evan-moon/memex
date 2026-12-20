@@ -66,7 +66,7 @@ state를 없애 inference로 합치는 안은 택하지 않는다. **"내가 이
 
 ```yaml
 ---
-title: Opula 유료화 전략
+title: Acme 유료화 전략
 layer: state
 derives_from: [1234, 1456, 1502]
 ---

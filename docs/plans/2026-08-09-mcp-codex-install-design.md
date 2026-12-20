@@ -7,7 +7,7 @@ Make `memex mcp install` register the memex stdio MCP server with both Claude Co
 ## Current context
 
 - `apps/cli/src/commands/mcp.ts` currently invokes `claude mcp add memex -- node <path>` only.
-- Claude Code currently has a local `memex` entry using `node /Users/evan/dev/playground/memex/apps/mcp/dist/index.js`.
+- Claude Code currently has a local `memex` entry using `node /Users/me/dev/playground/memex/apps/mcp/dist/index.js`.
 - Codex currently has no `memex` MCP entry and stores stdio servers in `~/.codex/config.toml`.
 - The CLI package build creates `apps/cli/dist/mcp.js` by copying the MCP build output, while the workspace MCP build also creates `apps/mcp/dist/index.js`.
 

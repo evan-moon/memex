@@ -32,30 +32,30 @@ const SOURCE = arg('--source', join(homedir(), '.claude', 'projects'));
 const APPLY = process.argv.includes('--apply');
 
 const FOLDER_BY_PROJECT = {
-  '-Users-evan-dev-playground-opula': 'projects/opula/memory',
-  '-Users-evan-dev-playground-firma': 'projects/firma/memory',
-  '-Users-evan-dev-playground-firma-cloud': 'projects/firma/memory',
-  '-Users-evan-dev-playground-firma-server': 'projects/firma/memory',
-  '-Users-evan-dev-drafts-firma-book': 'projects/firma/memory',
-  '-Users-evan-dev-playground-memex': 'projects/memex/memory',
-  '-Users-evan-dev-playground-herald': 'projects/herald/memory',
-  '-Users-evan-dev-playground-skope': 'projects/skope/memory',
-  '-Users-evan-dev-swedenlift': 'projects/swedenlift/memory',
-  '-Users-evan-dev-playground-evan-blog': 'writing/memory',
+  '-Users-me-dev-playground-acme': 'projects/acme/memory',
+  '-Users-me-dev-playground-firma': 'projects/firma/memory',
+  '-Users-me-dev-playground-firma-cloud': 'projects/firma/memory',
+  '-Users-me-dev-playground-firma-server': 'projects/firma/memory',
+  '-Users-me-dev-drafts-firma-book': 'projects/firma/memory',
+  '-Users-me-dev-playground-memex': 'projects/memex/memory',
+  '-Users-me-dev-playground-herald': 'projects/herald/memory',
+  '-Users-me-dev-playground-skope': 'projects/skope/memory',
+  '-Users-me-dev-swedenlift': 'projects/swedenlift/memory',
+  '-Users-me-dev-playground-blog': 'writing/memory',
 };
 const DEFAULT_FOLDER = 'projects/agent-team/memory';
 
 const TAG_BY_PROJECT = {
-  '-Users-evan-dev-playground-opula': 'opula',
-  '-Users-evan-dev-playground-firma': 'firma',
-  '-Users-evan-dev-playground-firma-cloud': 'firma',
-  '-Users-evan-dev-playground-firma-server': 'firma',
-  '-Users-evan-dev-drafts-firma-book': 'firma',
-  '-Users-evan-dev-playground-memex': 'memex',
-  '-Users-evan-dev-playground-herald': 'herald',
-  '-Users-evan-dev-playground-skope': 'skope',
-  '-Users-evan-dev-swedenlift': 'swedenlift',
-  '-Users-evan-dev-playground-evan-blog': 'blog',
+  '-Users-me-dev-playground-acme': 'acme',
+  '-Users-me-dev-playground-firma': 'firma',
+  '-Users-me-dev-playground-firma-cloud': 'firma',
+  '-Users-me-dev-playground-firma-server': 'firma',
+  '-Users-me-dev-drafts-firma-book': 'firma',
+  '-Users-me-dev-playground-memex': 'memex',
+  '-Users-me-dev-playground-herald': 'herald',
+  '-Users-me-dev-playground-skope': 'skope',
+  '-Users-me-dev-swedenlift': 'swedenlift',
+  '-Users-me-dev-playground-blog': 'blog',
 };
 
 const needsQuote = (value) => /[:#[\]{}&*!|>'"%@`,]|^\s|\s$/.test(value);

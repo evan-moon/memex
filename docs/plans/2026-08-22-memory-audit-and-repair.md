@@ -69,7 +69,7 @@ Maintenance(측정) 그룹에 정확히 들어간다. `stats eval`, `stats flash
 정돈    358/780 태그가 정리돼 있다              -8
 
 가장 약한 곳: 근거
-  #1841 Opula 백로그 (근거 후보 9개 대기)
+  #1841 Acme 백로그 (근거 후보 9개 대기)
   memex stats audit 를 다시 실행하기 전에 정비 세션을 한 번 돌려라
 ```
 

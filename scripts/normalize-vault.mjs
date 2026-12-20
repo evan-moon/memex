@@ -234,7 +234,7 @@ const renameToTitle = () => {
 };
 
 const PROJECT_TAGS = [
-  ['opula', 'projects/opula'],
+  ['acme', 'projects/acme'],
   ['firma-cloud', 'projects/firma'],
   ['firma-book', 'projects/firma'],
   ['firma', 'projects/firma'],

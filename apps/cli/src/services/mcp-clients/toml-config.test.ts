@@ -6,7 +6,7 @@ const entry = { command: 'node', args: ['/repo/apps/mcp/dist/index.js'], stdio: 
 const existing = `model = "gpt-5"
 
 [mcp_servers.aside]
-command = "/Users/evan/.local/bin/aside"
+command = "/Users/me/.local/bin/aside"
 args = ["mcp"]
 
 [mcp_servers.memex]
@@ -22,7 +22,7 @@ describe('readTomlServer', () => {
       stdio: false,
     });
     expect(readTomlServer(existing, 'aside')).toEqual({
-      command: '/Users/evan/.local/bin/aside',
+      command: '/Users/me/.local/bin/aside',
       args: ['mcp'],
       stdio: false,
     });

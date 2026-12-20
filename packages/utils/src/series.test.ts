@@ -3,8 +3,8 @@ import { collapseSeries, isSameSeries, seriesKey } from './series.ts';
 
 describe('seriesKey', () => {
   it('groups a dated work log under one key', () => {
-    expect(seriesKey('opula 세션 인계 2026-07-20 — 긱뉴스 스파이크')).toBe(
-      seriesKey('opula 세션 인계 2026-08-13 — egress 잔여 해소'),
+    expect(seriesKey('acme 세션 인계 2026-07-20 — 긱뉴스 스파이크')).toBe(
+      seriesKey('acme 세션 인계 2026-08-13 — egress 잔여 해소'),
     );
   });
 
@@ -15,7 +15,7 @@ describe('seriesKey', () => {
   });
 
   it('keeps unrelated notes apart', () => {
-    expect(seriesKey('Firma 작업 세션 (2026-05-03)')).not.toBe(seriesKey('Opula 코드 정리'));
+    expect(seriesKey('Firma 작업 세션 (2026-05-03)')).not.toBe(seriesKey('Acme 코드 정리'));
   });
 
   it('separates a short, easily-collided title by folder', () => {
@@ -23,15 +23,13 @@ describe('seriesKey', () => {
   });
 
   it('keeps a distinctive series together even when one entry lost its folder', () => {
-    expect(seriesKey('opula 세션 인계 2026-07-20 — 긱뉴스', 'projects')).toBe(
-      seriesKey('opula 세션 인계 2026-08-03 — 채팅 첫 화면', null),
+    expect(seriesKey('acme 세션 인계 2026-07-20 — 긱뉴스', 'projects')).toBe(
+      seriesKey('acme 세션 인계 2026-08-03 — 채팅 첫 화면', null),
     );
   });
 
   it('treats an amendment as part of what it amends', () => {
-    expect(seriesKey('[Amendment 2] Opula 인스타 편집방침')).toBe(
-      seriesKey('Opula 인스타 편집방침'),
-    );
+    expect(seriesKey('[Amendment 2] Acme 인스타 편집방침')).toBe(seriesKey('Acme 인스타 편집방침'));
   });
 
   it('does not collapse two people with similarly shaped titles', () => {
@@ -46,7 +44,7 @@ describe('seriesKey', () => {
 });
 
 describe('collapseSeries', () => {
-  const dated = (n: number) => ({ title: `opula 세션 인계 2026-07-${String(n).padStart(2, '0')}` });
+  const dated = (n: number) => ({ title: `acme 세션 인계 2026-07-${String(n).padStart(2, '0')}` });
 
   it('caps one series at two slots and fills the rest with other notes', () => {
     const candidates = [
@@ -59,8 +57,8 @@ describe('collapseSeries', () => {
     ];
     const { results } = collapseSeries(candidates, 4);
     expect(results.map((r) => r.title)).toEqual([
-      'opula 세션 인계 2026-07-01',
-      'opula 세션 인계 2026-07-02',
+      'acme 세션 인계 2026-07-01',
+      'acme 세션 인계 2026-07-02',
       'something else',
       'another thing',
     ]);
@@ -70,7 +68,7 @@ describe('collapseSeries', () => {
     const { collapsed } = collapseSeries([dated(1), dated(2), dated(3), dated(4)], 2);
     expect(collapsed).toHaveLength(1);
     expect(collapsed[0].hidden).toBe(2);
-    expect(collapsed[0].label).toBe('opula 세션 인계');
+    expect(collapsed[0].label).toBe('acme 세션 인계');
   });
 
   it('fills the page from the deferred members rather than returning fewer', () => {
@@ -94,6 +92,6 @@ describe('collapseSeries', () => {
 
   it('keeps the highest-ranked member of a series first', () => {
     const { results } = collapseSeries([dated(9), dated(1), dated(5)], 5);
-    expect(results[0].title).toBe('opula 세션 인계 2026-07-09');
+    expect(results[0].title).toBe('acme 세션 인계 2026-07-09');
   });
 });

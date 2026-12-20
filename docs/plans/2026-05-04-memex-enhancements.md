@@ -10,7 +10,7 @@
 
 **Build command (모든 task 후):**
 ```bash
-cd /Users/evan/dev/playground/memex && yarn workspace memex build
+cd /Users/me/dev/playground/memex && yarn workspace memex build
 ```
 
 ---
@@ -147,7 +147,7 @@ async ({ title, content, folder, tags, source }) => {
 ### Step 5: 빌드 및 확인
 
 ```bash
-cd /Users/evan/dev/playground/memex && yarn workspace memex build
+cd /Users/me/dev/playground/memex && yarn workspace memex build
 ```
 
 Expected: 빌드 성공, 타입 에러 없음.
@@ -310,7 +310,7 @@ async ({ query, limit, category, tag, date_from, date_to }) => {
 ### Step 5: 빌드
 
 ```bash
-cd /Users/evan/dev/playground/memex && yarn workspace memex build
+cd /Users/me/dev/playground/memex && yarn workspace memex build
 ```
 
 ### Step 6: 동작 테스트
@@ -439,7 +439,7 @@ registerListFolders(server, client);
 ### Step 6: 빌드
 
 ```bash
-cd /Users/evan/dev/playground/memex && yarn workspace memex build
+cd /Users/me/dev/playground/memex && yarn workspace memex build
 ```
 
 ### Step 7: Commit
@@ -569,7 +569,7 @@ async ({ id }) => {
 ### Step 6: 빌드
 
 ```bash
-cd /Users/evan/dev/playground/memex && yarn workspace memex build
+cd /Users/me/dev/playground/memex && yarn workspace memex build
 ```
 
 ### Step 7: Commit
@@ -676,7 +676,7 @@ registerDigest(program);
 ### Step 5: 빌드
 
 ```bash
-cd /Users/evan/dev/playground/memex && yarn workspace memex build
+cd /Users/me/dev/playground/memex && yarn workspace memex build
 ```
 
 ### Step 6: 동작 테스트

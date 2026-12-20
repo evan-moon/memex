@@ -74,7 +74,7 @@ const WORK_TAGS = new Set([
 ]);
 
 const PRODUCT_TAGS = new Set([
-  'opula',
+  'acme',
   'firma',
   'memex',
   'mcp',
