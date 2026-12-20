@@ -19,7 +19,7 @@ export const NOTE_TYPES = [
 
 export type NoteType = (typeof NOTE_TYPES)[number];
 
-export type NoteArea = '글' | '코드' | '작업' | '토스' | '내 제품' | '학습' | '기타';
+export type NoteArea = '글' | '코드' | '작업' | '회사' | '내 제품' | '학습' | '기타';
 
 export type ClassifyMethod =
   | 'declared'
@@ -59,8 +59,8 @@ const confidenceOf = (method: ClassifyMethod): Confidence =>
   WEAK_METHODS.includes(method) ? '약' : '강';
 
 const WORK_TAGS = new Set([
-  'toss',
-  '토스',
+  'globex',
+  '글로벡스',
   '1on1',
   'coaching',
   'coffee-chat',
@@ -74,7 +74,7 @@ const WORK_TAGS = new Set([
 ]);
 
 const PRODUCT_TAGS = new Set([
-  'opula',
+  'acme',
   'firma',
   'memex',
   'mcp',
@@ -178,19 +178,19 @@ const RULES: readonly Rule[] = [
   },
   {
     type: '면접기록',
-    area: '토스',
+    area: '회사',
     method: 'heading',
     matches: (f) => f.headings.some((h) => h.includes('이력 질문') || h.includes('과제 질문')),
   },
   {
     type: '면접기록',
-    area: '토스',
+    area: '회사',
     method: 'title',
     matches: (f) => INTERVIEW_TITLE.test(f.title),
   },
   {
     type: '업무메모',
-    area: '토스',
+    area: '회사',
     method: 'tag',
     matches: (f) => [...f.tags].some((tag) => WORK_TAGS.has(tag)),
   },
@@ -237,8 +237,8 @@ const AREA_OF_DECLARED: Record<NoteType, NoteArea> = {
   정정: '작업',
   작업지시서: '작업',
   규칙: '작업',
-  면접기록: '토스',
-  업무메모: '토스',
+  면접기록: '회사',
+  업무메모: '회사',
   제품작업: '내 제품',
   학습메모: '학습',
   에세이: '글',

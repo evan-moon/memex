@@ -312,7 +312,7 @@ flowchart TB
     M <-.-> S
 ```
 
-- **firma** · money, portfolio, net worth, cash flow. A hosted successor to firma is [Opula](https://opula.io/?utm_source=memex&utm_medium=readme&utm_campaign=ecosystem).
+- **firma** · money, portfolio, net worth, cash flow.
 - **[memex](https://github.com/evan-moon/memex)** · memory, notes and the context behind them, across sessions
 - **[skope](https://github.com/evan-moon/skope)** · news, a personalized lens on the world
 

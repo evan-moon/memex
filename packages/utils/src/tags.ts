@@ -1,9 +1,9 @@
 /**
  * Two tags are the same tag when only their spelling differs — case, hyphen,
  * underscore, spacing, or Unicode width. That is decidable, unlike whether
- * `토스` means `toss`, which needs to know they are the same word, or whether
- * `coaching` and `toss` are the same subject just because every coaching note
- * happens to be a Toss note. Only the decidable case belongs in a rule.
+ * `글로벡스` means `globex`, which needs to know they are the same word, or whether
+ * `coaching` and `globex` are the same subject just because every coaching note
+ * happens to be a Globex note. Only the decidable case belongs in a rule.
  */
 export const tagKey = (tag: string): string =>
   tag

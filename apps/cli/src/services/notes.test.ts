@@ -173,7 +173,7 @@ describe('noteTitles and searchFacets', () => {
 describe('plainSnippet', () => {
   it('drops a frontmatter block the search window opened inside', () => {
     const raw =
-      '--- title: Opula 유료화 전략 date: 2026-06-25 tags: [opula, monetization] --- 본문이 여기서 시작해';
+      '--- title: Acme 유료화 전략 date: 2026-06-25 tags: [acme, monetization] --- 본문이 여기서 시작해';
     expect(plainSnippet(raw)).toBe('본문이 여기서 시작해');
   });
 
@@ -200,7 +200,7 @@ describe('plainSnippet', () => {
   });
 
   it('shows a piped wiki-link as its alias, not its target', () => {
-    expect(plainSnippet('[[Opula 유료화 전략 확정|장부무료 결정]]에서 나옴')).toBe(
+    expect(plainSnippet('[[Acme 유료화 전략 확정|장부무료 결정]]에서 나옴')).toBe(
       '장부무료 결정에서 나옴',
     );
   });

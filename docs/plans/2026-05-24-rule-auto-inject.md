@@ -17,7 +17,7 @@
 
 **Build command:**
 ```bash
-cd /Users/evan/dev/playground/memex && yarn workspace @evan-moon/memex build
+cd /Users/me/dev/playground/memex && yarn workspace @evan-moon/memex build
 ```
 
 ---

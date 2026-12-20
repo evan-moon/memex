@@ -19,7 +19,7 @@ export const registerSetRegister = (server: McpServer, client: MemexClient) => {
       subject: z
         .string()
         .describe(
-          'What the value is about — a project, person, company, or thing (e.g. "opula"). Case, spacing and hyphens do not matter; "Toss" and "toss" are the same subject.',
+          'What the value is about — a project, person, company, or thing (e.g. "acme"). Case, spacing and hyphens do not matter; "Globex" and "globex" are the same subject.',
         ),
       predicate: z
         .string()

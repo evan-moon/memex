@@ -234,7 +234,7 @@ const renameToTitle = () => {
 };
 
 const PROJECT_TAGS = [
-  ['opula', 'projects/opula'],
+  ['acme', 'projects/acme'],
   ['firma-cloud', 'projects/firma'],
   ['firma-book', 'projects/firma'],
   ['firma', 'projects/firma'],
@@ -244,8 +244,8 @@ const PROJECT_TAGS = [
   ['skope', 'projects/skope'],
   ['swedenlift', 'projects/swedenlift'],
   ['스웨덴리프트', 'projects/swedenlift'],
-  ['quotalab', 'work/quotalab'],
-  ['쿼타랩', 'work/quotalab'],
+  ['initech', 'work/initech'],
+  ['이니텍', 'work/initech'],
 ];
 // 'second-brain' is memex's own subject, not an agent-team marker — leaving it
 // here filed memex.md and skope.md under the agent team instead of their projects.
@@ -255,7 +255,7 @@ const AGENT_TAGS = ['claude-code', 'multi-agent', 'session-handoff'];
 const WEAK_AGENT_TAGS = ['skill'];
 const PEOPLE_TAGS = ['coffee-chat', '커피챗', '1on1'];
 const INVEST_TAGS = ['investment', 'finance', 'fire', 'portfolio', 'housing', '투자', '부동산', '주거', 'tsla', 'etf', '자산배분'];
-const TOSS_TAGS = ['toss', '토스', 'hr', 'hiring', 'staffing', 'f-lead', 'organization', '채용'];
+const GLOBEX_TAGS = ['globex', '글로벡스', 'hr', 'hiring', 'staffing', 'f-lead', 'organization', '채용'];
 const CODING_TAGS = ['code-style', 'coding', 'rules', 'functional-programming'];
 const LEARNING_TAGS = ['regex', 'tutorial', 'haskell'];
 const PERSONAL_TAGS = ['self-improvement', 'philosophy', 'habit', 'productivity', 'hardware', 'health', 'family', '결혼', 'travel'];
@@ -302,7 +302,7 @@ const destinationOf = (row) => {
   if (person && has(PEOPLE_TAGS)) return `work/people/${person}`;
   if (has(PEOPLE_TAGS)) return 'work/people';
   if (has(INVEST_TAGS)) return 'investing';
-  if (has(TOSS_TAGS)) return 'work/toss';
+  if (has(GLOBEX_TAGS)) return 'work/globex';
   if (has(CODING_TAGS)) return 'coding';
   if (has(LEARNING_TAGS)) return 'learning';
   for (const [pattern, dest] of TITLE_RULES) if (pattern.test(title)) return dest;

@@ -131,11 +131,11 @@ describe('noteProse', () => {
 
 describe('authorOfPath', () => {
   it("calls a note in a memory directory the agent's own", () => {
-    expect(authorOfPath('/vault/projects/opula/memory/drivers.md')).toBe('agent');
+    expect(authorOfPath('/vault/projects/acme/memory/drivers.md')).toBe('agent');
   });
 
   it("calls everything else the person's, however it was typed", () => {
-    expect(authorOfPath('/vault/projects/opula/opula.md')).toBe('person');
+    expect(authorOfPath('/vault/projects/acme/acme.md')).toBe('person');
     expect(authorOfPath('/vault/work/people/jaedo.md')).toBe('person');
   });
 

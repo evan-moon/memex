@@ -108,7 +108,7 @@ describe('findUnresolvedLinks', () => {
     dbDir = mkdtempSync(join(tmpdir(), 'memex-unresolved-'));
     client = openDb(dbDir);
     insertNote(client, {
-      title: 'Opula 유료화 전략',
+      title: 'Acme 유료화 전략',
       content: 'x',
       filePath: join(dbDir, 'a.md'),
       source: 'manual',
@@ -122,19 +122,19 @@ describe('findUnresolvedLinks', () => {
   });
 
   it('returns nothing when every link matches a note title', () => {
-    expect(findUnresolvedLinks(client, 'see [[Opula 유료화 전략]] for context')).toEqual([]);
+    expect(findUnresolvedLinks(client, 'see [[Acme 유료화 전략]] for context')).toEqual([]);
   });
 
   it('reports a link whose target does not exist', () => {
-    expect(findUnresolvedLinks(client, 'see [[Opula 유료화 전략]] and [[Nope]]')).toEqual(['Nope']);
+    expect(findUnresolvedLinks(client, 'see [[Acme 유료화 전략]] and [[Nope]]')).toEqual(['Nope']);
   });
 
   it('resolves through the display-text form', () => {
-    expect(findUnresolvedLinks(client, '[[Opula 유료화 전략|그 결정]]')).toEqual([]);
+    expect(findUnresolvedLinks(client, '[[Acme 유료화 전략|그 결정]]')).toEqual([]);
   });
 
   it('ignores a heading anchor on the target', () => {
-    expect(findUnresolvedLinks(client, '[[Opula 유료화 전략#배경]]')).toEqual([]);
+    expect(findUnresolvedLinks(client, '[[Acme 유료화 전략#배경]]')).toEqual([]);
   });
 
   it('reports each dead target once', () => {
@@ -590,14 +590,14 @@ describe('searchNotes — substring and link-expansion arms', () => {
 
   it("can look at one person's memories without an agent's working notes", () => {
     const mine = insertNote(client, {
-      title: 'opula pricing',
+      title: 'acme pricing',
       content: 'we picked two tiers',
       filePath: join(dbDir, 'mine.md'),
       source: 'manual',
       layer: 'state',
     });
     const theirs = insertNote(client, {
-      title: 'opula-pricing-drivers',
+      title: 'acme-pricing-drivers',
       content: 'we picked two tiers',
       filePath: join(dbDir, 'memory', 'theirs.md'),
       source: 'index',
@@ -607,7 +607,7 @@ describe('searchNotes — substring and link-expansion arms', () => {
     saveEmbedding(client, mine.id, fakeEmbedding);
     saveEmbedding(client, theirs.id, fakeEmbedding);
 
-    const found = searchNotes(client, 'opula', fakeEmbedding, 10, { author: 'person' }).map(
+    const found = searchNotes(client, 'acme', fakeEmbedding, 10, { author: 'person' }).map(
       (r) => r.id,
     );
     expect(found).toContain(mine.id);

@@ -62,8 +62,8 @@ describe('mergeCandidates', () => {
   });
 
   it('leaves alone two tags that merely keep company', () => {
-    for (let i = 0; i < 6; i += 1) addNote(`both${i}`, ['toss', 'coaching']);
-    for (let i = 0; i < 6; i += 1) addNote(`solo${i}`, ['toss']);
+    for (let i = 0; i < 6; i += 1) addNote(`both${i}`, ['globex', 'coaching']);
+    for (let i = 0; i < 6; i += 1) addNote(`solo${i}`, ['globex']);
 
     expect(candidates().filter((c) => c.kind === 'overlap')).toEqual([]);
   });

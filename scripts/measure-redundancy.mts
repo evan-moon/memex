@@ -11,7 +11,7 @@ const usage = `How much of a result page is the same note wearing different date
   node --import tsx scripts/measure-redundancy.mts [--limit 5] [--sample 200]
 
 Counts result slots lost to near-duplicates two ways: notes whose titles share
-a long prefix (a dated series like "opula 세션 인계 2026-08-13"), and notes whose
+a long prefix (a dated series like "acme 세션 인계 2026-08-13"), and notes whose
 vectors sit within a small cosine distance of a higher-ranked result.`;
 
 if (process.argv.includes('--help')) {

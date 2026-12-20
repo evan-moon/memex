@@ -139,7 +139,7 @@ const MIN_SHARED = 5;
 const SAME_THING = 0.95;
 
 // Two tags that appear on almost exactly the same notes, in both directions.
-// Unlike a spelling variant this is a guess — `toss` and `토스` score the same
+// Unlike a spelling variant this is a guess — `globex` and `글로벡스` score the same
 // as a genuine pairing — so it is offered for a person to judge, never applied
 // on its own.
 const overlapCandidates = (client: MemexClient, covered: Set<string>): MergeCandidate[] => {

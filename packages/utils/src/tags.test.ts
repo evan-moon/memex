@@ -8,8 +8,8 @@ describe('tagKey', () => {
   });
 
   it('keeps genuinely different tags apart', () => {
-    expect(tagKey('coaching')).not.toBe(tagKey('toss'));
-    expect(tagKey('toss')).not.toBe(tagKey('토스'));
+    expect(tagKey('coaching')).not.toBe(tagKey('globex'));
+    expect(tagKey('globex')).not.toBe(tagKey('글로벡스'));
   });
 });
 
@@ -17,12 +17,12 @@ describe('findTagVariants', () => {
   it('keeps the spelling already used most and folds the rest into it', () => {
     const [variant] = findTagVariants(
       new Map([
-        ['opula', 412],
-        ['Opula', 2],
+        ['acme', 412],
+        ['Acme', 2],
       ]),
     );
-    expect(variant.keep).toBe('opula');
-    expect(variant.drop).toEqual([{ tag: 'Opula', count: 2 }]);
+    expect(variant.keep).toBe('acme');
+    expect(variant.drop).toEqual([{ tag: 'Acme', count: 2 }]);
     expect(variant.notes).toBe(2);
   });
 

@@ -11,10 +11,10 @@ describe('classifyClaim', () => {
   });
 
   it('reads what is true now as a state, which is the only thing the deck asks', () => {
-    expect(classifyClaim('Opula의 채팅은 Groq에서 gpt-oss-120b를 돌린다.')).toBe('state');
+    expect(classifyClaim('Acme의 채팅은 Groq에서 gpt-oss-120b를 돌린다.')).toBe('state');
     expect(classifyClaim('이번 회계 수정을 반영한 순자산은 약 7.38억원이다.')).toBe('state');
     expect(
-      classifyClaim('firma는 오픈소스 로컬 엔진으로 남고 Opula는 닫힌 호스티드 제품이다.'),
+      classifyClaim('firma는 오픈소스 로컬 엔진으로 남고 Acme는 닫힌 호스티드 제품이다.'),
     ).toBe('state');
   });
 
@@ -32,7 +32,7 @@ describe('classifyClaim', () => {
     expect(classifyClaim('시장 클러스터 하단보다 낮게 잡아야 한다.')).toBe('rule');
     expect(classifyClaim('past 레이어의 노트는 불변이어야 한다.')).toBe('rule');
     expect(classifyClaim('월 3~5콜의 무료 맛보기를 둬야 한다.')).toBe('rule');
-    expect(classifyClaim('opula-book은 투자교육서로 전면 재편되어야 한다.')).toBe('rule');
+    expect(classifyClaim('acme-book은 투자교육서로 전면 재편되어야 한다.')).toBe('rule');
     expect(
       classifyClaim('도달률이 47%를 넘는지로 판단해야 하며, 밑돌면 킬 스위치가 적용된다.'),
     ).toBe('rule');

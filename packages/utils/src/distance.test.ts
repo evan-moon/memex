@@ -37,7 +37,7 @@ describe('findNearest', () => {
     'Obsidian 정합성 재편',
     'memex',
     '모순 탐지 — 낡음 다음에 오는 것',
-    'Opula 유료화 전략',
+    'Acme 유료화 전략',
     'signals mint',
   ];
 

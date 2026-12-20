@@ -107,7 +107,7 @@
 존재를 알 때만 성립하고, 그 전제가 규모와 함께 무너진다.
 
 ```
-set_register(subject=opula, predicate=trial.duration, scope=global, value="14 days")
+set_register(subject=acme, predicate=trial.duration, scope=global, value="14 days")
 ```
 
 시스템이 `(subject_id, predicate_id, scope)`로 현재 tip을 찾아 append한다.
@@ -141,7 +141,7 @@ set_register(subject=opula, predicate=trial.duration, scope=global, value="14 da
 태그 70개(20회 이상 사용) 안에서:
 
 ```
-toss (223)                    토스 (210)
+globex (223)                    글로벡스 (210)
 JavaScript (78)               자바스크립트 (21)
 Functional Programming (43)   함수형 프로그래밍 (21)
 TypeScript (17)               typescript (23)
@@ -168,7 +168,7 @@ status                  provisional | canonical | deprecated
 - `provisional`도 자기 ID 안에서는 정상적으로 tip을 계산하지만, 유사 predicate와 자동으로
   합쳐 "유일한 현재값"이라 주장하지 않는다. **충돌 가능성이 있으면 fork를 함께 보여준다**
 - **자동 alias는 의미 지식이 필요 없는 경우만.** 번역(`Category Theory`↔`범주론`),
-  브랜드 표기(`toss`↔`토스`), 개념적 유사성(`memex`↔`second-brain`)은 자동 병합하지 않는다.
+  브랜드 표기(`globex`↔`글로벡스`), 개념적 유사성(`memex`↔`second-brain`)은 자동 병합하지 않는다.
   현재 태그 코드도 같은 경계를 지킨다(`packages/utils/src/tags.ts:1`)
 - **사람 확인은 JIT.** 전체 어휘 큐를 관리하게 하지 않고, 두 fork가 **현재 답을 바꿀 때**,
   같은 subject/scope에서 상충값이 생겼을 때, 반복 사용되는 provisional을 승격할 때만 묻는다

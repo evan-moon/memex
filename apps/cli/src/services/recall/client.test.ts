@@ -4,7 +4,7 @@ import { isRecallablePrompt, toRecallQuery } from './client.ts';
 describe('isRecallablePrompt', () => {
   it('recalls on what a person types', () => {
     expect(isRecallablePrompt('memex 검색 품질 어떻게 측정했더라?')).toBe(true);
-    expect(isRecallablePrompt('opula 펀딩 요금제 다시 보자')).toBe(true);
+    expect(isRecallablePrompt('acme 펀딩 요금제 다시 보자')).toBe(true);
   });
 
   it('skips slash commands, bangs and one-word prompts', () => {

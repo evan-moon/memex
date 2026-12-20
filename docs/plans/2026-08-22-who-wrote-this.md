@@ -12,8 +12,8 @@
 2082 agent   projects/agent-team/memory/project_firma.md        ← 모순
 1579 person  investing/할랄 렌즈 프로젝트 시작
 2084 agent   .../memory/project_halal_lens.md                   ← 중복
-1762 person  projects/opula/opula 블로그 보이스
-2076 agent   .../memory/feedback_opula_blog_voice.md            ← 중복
+1762 person  projects/acme/acme 블로그 보이스
+2076 agent   .../memory/feedback_acme_blog_voice.md            ← 중복
 ```
 
 사람끼리 쓴 12쌍에서는 0건. **모순은 한 머릿속이 변해서가 아니라 같은 것을 두 손이 따로 적고
@@ -22,7 +22,7 @@
 규모를 쟀다. 에이전트 노트 **135개가 전부 `*/memory/` 디렉토리**에 있다. 예외 0건.
 
 ```
-projects/opula/memory       69
+projects/acme/memory       69
 projects/agent-team/memory  28
 projects/firma/memory       27
 그 외                       11
@@ -67,7 +67,7 @@ user's own words. ... When one disagrees with a note the user wrote, the user's 
 판별에 config는 필요 없었다. **볼트 밖이면 빌린 것이다.**
 
 ```
-#434 was indexed from /Users/evan/dev/playground/evan-blog, outside the vault.
+#434 was indexed from /Users/me/dev/playground/blog, outside the vault.
 Deleting it here would delete the original file. Remove the directory with
 `memex source` instead, or delete the file where it lives.
 ```
