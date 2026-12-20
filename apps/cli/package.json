@@ -11,7 +11,7 @@
     "directory": "apps/cli"
   },
   "license": "MIT",
-  "author": "Evan Moon <bboydart91@gmail.com> (https://github.com/evan-moon)",
+  "author": "memex contributors",
   "bin": {
     "memex": "./dist/index.js",
     "memex-mcp": "./dist/mcp.js",
