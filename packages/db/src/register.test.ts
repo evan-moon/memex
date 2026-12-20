@@ -69,12 +69,12 @@ describe('setRegister', () => {
   });
 
   it('treats a respelling as the same key, and the same subject respelled as the same subject', () => {
-    set('toss', 'Trial Duration', '14 days');
-    set('Toss', 'trial-duration', '30 days');
+    set('globex', 'Trial Duration', '14 days');
+    set('Globex', 'trial-duration', '30 days');
 
     expect(listRegisterSubjects(client)).toHaveLength(1);
-    expect(readRegister(client, 'toss')).toHaveLength(1);
-    expect(tip('toss', 'Trial Duration')?.heads.map((h) => h.value)).toEqual(['30 days']);
+    expect(readRegister(client, 'globex')).toHaveLength(1);
+    expect(tip('globex', 'Trial Duration')?.heads.map((h) => h.value)).toEqual(['30 days']);
   });
 
   it('gives a word it cannot decide its own key, and says what it looks like', () => {

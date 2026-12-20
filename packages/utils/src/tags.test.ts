@@ -8,8 +8,8 @@ describe('tagKey', () => {
   });
 
   it('keeps genuinely different tags apart', () => {
-    expect(tagKey('coaching')).not.toBe(tagKey('toss'));
-    expect(tagKey('toss')).not.toBe(tagKey('토스'));
+    expect(tagKey('coaching')).not.toBe(tagKey('globex'));
+    expect(tagKey('globex')).not.toBe(tagKey('글로벡스'));
   });
 });
 

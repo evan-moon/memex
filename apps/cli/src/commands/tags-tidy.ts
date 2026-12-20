@@ -58,7 +58,7 @@ export const registerTagsTidy = (tags: Command) => {
         console.log(pc.dim('제안만 했어. 적용은 `memex tags tidy --apply`'));
         console.log(
           pc.dim(
-            '번역쌍(toss/토스)은 여기 없어 — 같은 말인지는 계산이 아니라 판단이라 Claude에게 물어봐.',
+            '번역쌍(globex/글로벡스)은 여기 없어 — 같은 말인지는 계산이 아니라 판단이라 Claude에게 물어봐.',
           ),
         );
         return;

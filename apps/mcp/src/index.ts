@@ -125,7 +125,7 @@ memex is the memory layer of a small local-first stack. Other personal-data tool
 
 Subject first, never note type — what kind of note it is already lives in \`layer\` and \`tags\`, so a decision and a work log about the same project belong in the same folder.
 
-projects/<name> (acme, firma, memex, herald, skope, agent-team) · work/people/<name> · work/toss · work/interviews · work/quotalab · investing/ · writing/ · learning/<topic> · coding/ · personal/
+projects/<name> (acme, firma, memex, herald, skope, agent-team) · work/people/<name> · work/globex · work/interviews · work/initech · investing/ · writing/ · learning/<topic> · coding/ · personal/
 
 Call list_folders before saving and reuse an existing folder. Never create decisions/, dev/, conversations/, ideas/ or drafts/ — they split one subject across parallel trees.
 
